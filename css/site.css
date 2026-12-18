@@ -137,3 +137,4 @@ footer em{color:var(--mute)}
 .hero.sm{min-height:340px}
 .hero.sm h1{font-size:clamp(32px,4.4vw,52px)}
 @media(max-width:760px){.hero.sm{padding-top:210px}}
+.banner{display:block;width:100%;height:auto;border-radius:12px;border:1px solid rgba(212,178,106,.25);margin:0 0 28px}
