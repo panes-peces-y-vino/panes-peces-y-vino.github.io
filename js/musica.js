@@ -9,8 +9,10 @@
   function get(s, k) { try { return s.getItem(k); } catch (e) { return null; } }
   function set(s, k, v) { try { s.setItem(k, v); } catch (e) {} }
 
-  var a = new Audio(src);
-  a.loop = true; a.volume = 0.25; a.preload = "auto";
+  var a = document.createElement("audio");
+  a.src = src; a.loop = true; a.volume = 0.25; a.preload = "auto";
+  a.setAttribute("playsinline", ""); a.setAttribute("webkit-playsinline", ""); a.style.display = "none";
+  document.body.appendChild(a);
   var t0 = parseFloat(get(sessionStorage, TKEY));
   if (t0 > 0) a.addEventListener("loadedmetadata", function () { try { a.currentTime = t0 % (a.duration || 1e9); } catch (e) {} }, { once: true });
 
@@ -31,14 +33,17 @@
     b.setAttribute("aria-label", l); b.title = l; b.setAttribute("aria-pressed", on ? "true" : "false");
   }
   var off = get(localStorage, KEY) === "1";
-  label(!off);
+  label(false);
+  a.addEventListener("playing", function () { label(true); });
+  a.addEventListener("pause", function () { label(false); });
   document.body.appendChild(b);
 
   var started = false;
   function play() {
-    var p = a.play();
+    var p;
+    try { p = a.play(); } catch (e) { return; }
     if (p && p.then) p.then(function () { started = true; detach(); }, function () {});
-    else started = true;
+    else { started = true; detach(); }
   }
   var evs = ["pointerup", "keydown", "touchend", "click"];
   function first(e) { if (e.target === b) return; if (!off && !started) play(); }
@@ -47,10 +52,9 @@
   if (!off) play();
 
   b.addEventListener("click", function () {
-    if (!a.paused) { a.pause(); off = true; set(localStorage, KEY, "1"); label(false); }
-    else { off = false; set(localStorage, KEY, "0"); label(true); play(); }
+    if (!a.paused) { a.pause(); off = true; set(localStorage, KEY, "1"); }
+    else { off = false; set(localStorage, KEY, "0"); play(); }
   });
   a.addEventListener("error", function () { if (b.parentNode) b.parentNode.removeChild(b); });
   a.addEventListener("timeupdate", function () { set(sessionStorage, TKEY, String(a.currentTime)); });
-  a.load();
 })();
