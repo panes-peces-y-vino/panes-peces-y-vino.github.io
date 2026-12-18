@@ -134,3 +134,6 @@ footer em{color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 .site nav a.lang{margin-left:6px;padding:5px 12px 4px;border:1px solid var(--gold);border-radius:999px;font-size:14px;color:var(--gold);letter-spacing:.06em}
 .site nav a.lang:hover{background:var(--gold);color:#081214}
+.hero.sm{min-height:340px}
+.hero.sm h1{font-size:clamp(32px,4.4vw,52px)}
+@media(max-width:760px){.hero.sm{padding-top:210px}}
