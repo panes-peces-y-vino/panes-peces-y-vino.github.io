@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panes, Peces y Vino — Arte, palabra y tecnología al servicio del Evangelio</title>
+<meta name="claude:search" content="Sitio web de Panes, Peces y Vino LLC, una compañía cristiana con editorial, productora musical y desarrollo de software. Página de inicio oscura con dorado y verde azulado, con enlaces al catálogo de libros, la música y las aplicaciones.">
+<link rel="alternate" hreflang="en" href="en/index.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body class="gold">
+<div class="wrap">
+<header class="site">
+<a class="logo" href="index.html" aria-label="Panes, Peces y Vino, inicio"><img src="img/logo.png" alt="Logo de Panes, Peces y Vino" width="616" height="290"></a>
+<nav aria-label="Principal"><a href="index.html" aria-current="page">Inicio</a><a href="quienes-somos.html">Quiénes somos</a><a href="editorial.html">Editorial</a><a href="musica.html">Música</a><a href="software.html">Software</a><a href="contacto.html">Contacto</a><a class="lang" href="en/index.html" hreflang="en" lang="en" aria-label="Read this page in English">English</a></nav>
+</header>
+<main>
+
+<section class="hero">
+<img src="img/ciudad.jpg" alt="" aria-hidden="true">
+<canvas class="mist" id="niebla" aria-hidden="true"></canvas>
+<div class="shade" aria-hidden="true"></div>
+<div class="txt">
+<p class="eyebrow">Productora musical · Editorial · Desarrollo de software</p>
+<h1>Arte, palabra y tecnología al servicio del Evangelio</h1>
+<p class="lead">Música cristiana, novelas que hacen las preguntas de nuestro tiempo y aplicaciones para estudiar, escribir y enseñar. Todo para formar una cultura cristiana.</p>
+<div class="btns">
+<a class="btn solid" href="quienes-somos.html">Conoce nuestra misión <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="btn" href="editorial.html">Ver catálogo</a>
+</div>
+</div>
+</section>
+<section class="cards" aria-label="Áreas de la compañía">
+<a class="card teal" href="editorial.html"><svg aria-hidden="true" viewBox="0 0 24 24" stroke-width="1.5"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6.5c3.5-2 6.5-2 9-1v13c-2.5-1-5.5-1-9 1-3.5-2-6.5-2-9-1z"/><path d="M12 6.5v13"/></svg><h2>Editorial</h2><p>Publicamos libros que llevan las preguntas de nuestro tiempo a la luz de la Palabra.</p><span class="go">Ver catálogo →</span></a>
+<a class="card warm" href="musica.html"><svg aria-hidden="true" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round"><path d="M3 10v4M6.5 7v10M10 4v16M13.5 8v8M17 5.5v13M20.5 10v4"/></svg><h2>Productora musical</h2><p>Producimos y publicamos música de inspiración cristiana.</p><span class="go">Escuchar y comprar →</span></a>
+<a class="card gold" href="software.html"><svg aria-hidden="true" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg><h2>Desarrollo de software</h2><p>Creamos aplicaciones para estudiar, escribir y enseñar.</p><span class="go">Ver aplicaciones →</span></a>
+</section>
+<div class="band">
+<div><h2>Recibe noticias y un regalo</h2><p>Déjanos tu correo y te avisamos de cada libro, disco y aplicación. Regalo de bienvenida: <span class="todo">por completar</span>.</p></div>
+<a class="btn solid" href="contacto.html#lista">Quiero suscribirme</a>
+</div>
+
+</main>
+<footer>
+<span>Panes, Peces y Vino LLC · Spring Hill, Florida</span>
+<em>Movimiento cultural cristiano</em>
+<span>[Redes sociales] · [Correo de contacto]</span>
+</footer>
+</div>
+<script>
+// Nubes y bruma que cruzan la foto de la ciudad. La foto no se mueve; se mueven las nubes.
+(function () {
+  var cv = document.getElementById("niebla"); if (!cv) return;
+  var ctx = cv.getContext("2d"), hero = cv.parentElement;
+  var calma = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0.4 : 1;
+  var s0 = 11;
+  function azar() { s0 = (s0 * 16807) % 2147483647; return s0 / 2147483647; }
+  // Una franja que se repite sin costura. Cada nube es un racimo de manchas suaves, con huecos entre nubes
+  // para que se note que avanzan.
+  function franja(w, h, nubes, porNube, rmin, rmax, alfa, color) {
+    var c = document.createElement("canvas"); c.width = w; c.height = h;
+    var g = c.getContext("2d");
+    for (var n = 0; n < nubes; n++) {
+      var cx = (n + 0.2 + azar() * 0.6) * w / nubes, cy = h * (0.3 + azar() * 0.4), largo = w / nubes * (0.5 + azar() * 0.35);
+      for (var i = 0; i < porNube; i++) {
+        var x = cx + (azar() - 0.5) * largo, y = cy + (azar() - 0.5) * h * 0.22;
+        var r = rmin + azar() * (rmax - rmin), a = alfa * (0.55 + azar() * 0.45);
+        for (var k = -1; k <= 1; k++) {
+          var gr = g.createRadialGradient(x + k * w, y, 0, x + k * w, y, r);
+          gr.addColorStop(0, "rgba(" + color + "," + a + ")"); gr.addColorStop(0.55, "rgba(" + color + "," + a * 0.45 + ")"); gr.addColorStop(1, "rgba(" + color + ",0)");
+          g.fillStyle = gr; g.save(); g.translate(0, y); g.scale(1, 0.5); g.translate(0, -y);
+          g.beginPath(); g.arc(x + k * w, y, r, 0, 6.2832); g.fill(); g.restore();
+        }
+      }
+    }
+    return c;
+  }
+  var altas = franja(1600, 300, 5, 9, 60, 130, 0.42, "190,228,222");   // nubes del cielo
+  var medias = franja(1600, 300, 4, 8, 70, 150, 0.30, "175,215,210");  // nubes más lejanas, más lentas
+  var bruma = franja(1600, 300, 6, 9, 60, 140, 0.40, "205,235,229");   // bruma entre los edificios
+  var W = 0, H = 0, ancho = 0;
+  function medir() {
+    var r = hero.getBoundingClientRect(); ancho = r.width;
+    W = cv.width = Math.max(1, Math.round(r.width / 2)); H = cv.height = Math.max(1, Math.round(r.height / 2));
+  }
+  function capa(img, y, alto, corrido) {
+    var a = alto * img.width / img.height, x = -(((corrido % a) + a) % a);
+    for (; x < W; x += a) ctx.drawImage(img, x, y, a, alto);
+  }
+  function pintar(t) {
+    var s = t / 1000 * calma, base = ancho < 760 ? Math.min(H, 150) : H;  // en el teléfono la foto ocupa la parte de arriba
+    var v = base / 280;                                                   // la velocidad acompaña al tamaño
+    ctx.clearRect(0, 0, W, H);
+    capa(medias, base * 0.02, base * 0.50, s * 14 * v + 500);   // lejanas: despacio
+    capa(altas, -base * 0.10, base * 0.62, s * 30 * v);         // cercanas: más rápido
+    capa(bruma, base * 0.52, base * 0.58, -s * 22 * v + 300);   // bruma baja, en sentido contrario
+    requestAnimationFrame(pintar);
+  }
+  medir(); window.addEventListener("resize", medir);
+  requestAnimationFrame(pintar);
+})();
+</script>
+
+</body>
+</html>
