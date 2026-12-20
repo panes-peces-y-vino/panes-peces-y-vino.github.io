@@ -17,7 +17,58 @@
 <nav aria-label="Main"><a href="index.html">Home</a><a href="quienes-somos.html">About us</a><a href="editorial.html" aria-current="page">Publishing</a><a href="musica.html">Music</a><a href="software.html">Software</a><a href="contacto.html">Contact</a><a class="lang" href="../editorial.html" hreflang="es" lang="es" aria-label="Leer esta página en español">Español</a></nav>
 </header>
 <main>
-<div class="ficha-ed"><style>.ficha-ed .head h1{font-size:1.6rem;line-height:1.15}.ficha-ed .head .lead{font-size:.9rem}.ficha-ed .head .eyebrow{font-size:.75rem}.ficha-ed h2,.ficha-ed .blk h2{font-size:1.25rem;line-height:1.25}.ficha-ed .books{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}.ficha-ed .coverimg,.ficha-ed .cover{max-width:150px}.ficha-ed .books p,.ficha-ed .books small,.ficha-ed .books i{font-size:.72rem;line-height:1.35}.ficha-ed .info h2{font-size:1.1rem!important}.ficha-ed .info .prose p,.ficha-ed .info dd,.ficha-ed .info dt{font-size:.8rem}.ficha-ed .ficha .coverimg{max-width:200px}.ficha-ed .book .st{display:block;min-height:0;font-size:.85rem;line-height:1.35;margin-bottom:2px}.ficha-ed .book .st.pub{color:#4DB522;font-weight:700}.ficha-ed .book .st.por{color:#FFD400;font-weight:700}.ficha-ed .book .st.rojo{color:#C00000;font-weight:700}.ficha-ed .book .g.rojo{color:#C00000}.ficha-ed .book .g{color:#5B9BD5;font-size:.85rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em;line-height:1.35}.ficha-ed .book p{color:#6E747C;font-size:.66rem!important;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:4.05em;line-height:1.35}</style><div class="head"><p class="eyebrow">Publishing</p><h1>Book catalog</h1><p class="lead">We publish books that bring the questions of our time into the light of the Word.</p></div>
+<div class="ficha-ed"><style>.ficha-ed .head h1{font-size:1.6rem;line-height:1.15}.ficha-ed .head .lead{font-size:.9rem}.ficha-ed .head .eyebrow{font-size:.75rem}.ficha-ed h2,.ficha-ed .blk h2{font-size:1.25rem;line-height:1.25}.ficha-ed .books{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}.ficha-ed .coverimg,.ficha-ed .cover{max-width:150px}.ficha-ed .books p,.ficha-ed .books small,.ficha-ed .books i{font-size:.72rem;line-height:1.35}.ficha-ed .info h2{font-size:1.1rem!important}.ficha-ed .info .prose p,.ficha-ed .info dd,.ficha-ed .info dt{font-size:.8rem}.ficha-ed .ficha .coverimg{max-width:200px}.ficha-ed .book .st{display:block;min-height:0;font-size:.85rem;line-height:1.35;margin-bottom:2px}.ficha-ed .book .st.pub{color:#4DB522;font-weight:700}.ficha-ed .book .st.por{color:#FFD400;font-weight:700}.ficha-ed .book .st.rojo{color:#C00000;font-weight:700}.ficha-ed .book .g.rojo{color:#C00000}.ficha-ed .book .g{color:#5B9BD5;font-size:.85rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em;line-height:1.35}.ficha-ed .book p{color:#6E747C;font-size:.66rem!important;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:4.05em;line-height:1.35}</style><div class="cat-top"><div class="head"><p class="eyebrow">Publishing</p><h1>Book catalog</h1><p class="lead">We publish books that bring the questions of our time into the light of the Word.</p></div><div class="cat-foto"><img src="../img/catalogo/libros-lectura.jpg" alt="" aria-hidden="true"><canvas class="mist" aria-hidden="true"></canvas><div class="shade" aria-hidden="true"></div></div></div><style>.cat-top{display:flex;flex-wrap:wrap;gap:18px;align-items:center}.cat-top .head{flex:1 1 280px}.cat-foto{position:relative;flex:0 0 300px;height:150px;border-radius:6px;overflow:hidden;background:#0b1a1c}.cat-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.cat-foto canvas.mist{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}.cat-foto .shade{position:absolute;inset:0;background:linear-gradient(to right,rgba(10,22,24,.35),rgba(10,22,24,.05))}@media (max-width:760px){.cat-foto{flex:1 1 100%}}</style><script>// Nubes y bruma que cruzan la foto de la ciudad. La foto no se mueve; se mueven las nubes.
+(function () {
+  var cv = document.querySelector(".cat-foto canvas.mist"); if (!cv) return;
+  var ctx = cv.getContext("2d"), hero = cv.parentElement;
+  var calma = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0.4 : 1;
+  var s0 = 11;
+  function azar() { s0 = (s0 * 16807) % 2147483647; return s0 / 2147483647; }
+  // Una franja que se repite sin costura. Cada nube es un racimo de manchas suaves, con huecos entre nubes
+  // para que se note que avanzan.
+  function franja(w, h, nubes, porNube, rmin, rmax, alfa, color) {
+    var c = document.createElement("canvas"); c.width = w; c.height = h;
+    var g = c.getContext("2d");
+    for (var n = 0; n < nubes; n++) {
+      var cx = (n + 0.2 + azar() * 0.6) * w / nubes, cy = h * (0.3 + azar() * 0.4), largo = w / nubes * (0.5 + azar() * 0.35);
+      for (var i = 0; i < porNube; i++) {
+        var x = cx + (azar() - 0.5) * largo, y = cy + (azar() - 0.5) * h * 0.22;
+        var r = rmin + azar() * (rmax - rmin), a = alfa * (0.55 + azar() * 0.45);
+        for (var k = -1; k <= 1; k++) {
+          var gr = g.createRadialGradient(x + k * w, y, 0, x + k * w, y, r);
+          gr.addColorStop(0, "rgba(" + color + "," + a + ")"); gr.addColorStop(0.55, "rgba(" + color + "," + a * 0.45 + ")"); gr.addColorStop(1, "rgba(" + color + ",0)");
+          g.fillStyle = gr; g.save(); g.translate(0, y); g.scale(1, 0.5); g.translate(0, -y);
+          g.beginPath(); g.arc(x + k * w, y, r, 0, 6.2832); g.fill(); g.restore();
+        }
+      }
+    }
+    return c;
+  }
+  var altas = franja(1600, 300, 5, 9, 60, 130, 0.42, "190,228,222");   // nubes del cielo
+  var medias = franja(1600, 300, 4, 8, 70, 150, 0.30, "175,215,210");  // nubes más lejanas, más lentas
+  var bruma = franja(1600, 300, 6, 9, 60, 140, 0.40, "205,235,229");   // bruma entre los edificios
+  var W = 0, H = 0, ancho = 0;
+  function medir() {
+    var r = hero.getBoundingClientRect(); ancho = r.width;
+    W = cv.width = Math.max(1, Math.round(r.width / 2)); H = cv.height = Math.max(1, Math.round(r.height / 2));
+  }
+  function capa(img, y, alto, corrido) {
+    var a = alto * img.width / img.height, x = -(((corrido % a) + a) % a);
+    for (; x < W; x += a) ctx.drawImage(img, x, y, a, alto);
+  }
+  function pintar(t) {
+    var s = t / 1000 * calma, base = ancho < 760 ? Math.min(H, 150) : H;  // en el teléfono la foto ocupa la parte de arriba
+    var v = base / 280;                                                   // la velocidad acompaña al tamaño
+    ctx.clearRect(0, 0, W, H);
+    capa(medias, base * 0.02, base * 0.50, s * 14 * v + 500);   // lejanas: despacio
+    capa(altas, -base * 0.10, base * 0.62, s * 30 * v);         // cercanas: más rápido
+    capa(bruma, base * 0.52, base * 0.58, -s * 22 * v + 300);   // bruma baja, en sentido contrario
+    requestAnimationFrame(pintar);
+  }
+  medir(); window.addEventListener("resize", medir);
+  requestAnimationFrame(pintar);
+})();
+</script>
 <section class="blk"><h2>Books by Pablo Ríos</h2>
 <div class="books"><a class="book" href="libro-cataratas.html"><img class="coverimg" src="../img/libros/cataratas.jpg" alt="Cover of Cataratas" width="680" height="1020" loading="lazy"><span class="st por">Forthcoming</span><h3>Cataratas</h3><span class="g ">Christian social-realist novel with a theatrical structure</span><p>Three lives in New York discover that no one finds the door until God removes the cataract from their eyes.</p></a><a class="book" href="libro-el-camino-de-las-falsas-promesas.html"><img class="coverimg" src="../img/libros/el-camino-de-las-falsas-promesas.jpg" alt="Cover of El camino de las falsas promesas" width="680" height="1020" loading="lazy"><span class="st por">Forthcoming</span><h3>El camino de las falsas promesas</h3><span class="g ">Christian allegory, inspired by Bunyan</span><p>A pilgrim carries a backpack of stones and looks for rest where it cannot be found, until he finds it in Christ.</p></a><a class="book" href="libro-distraccion.html"><img class="coverimg" src="../img/libros/distraccion.jpg" alt="Cover of Distracción" width="680" height="1020" loading="lazy"><span class="st por">Forthcoming</span><h3>Distracción</h3><span class="g ">Spiritual thriller and allegory, inspired by C. S. Lewis</span><p>An invisible war for one man's attention teaches him to discern the world's narratives by the evidence.</p></a><a class="book" href="libro-21-minutos.html"><img class="coverimg" src="../img/libros/21-minutos.jpg" alt="Cover of 21 minutos" width="680" height="1020" loading="lazy"><span class="st pub">Published</span><h3>21 minutos</h3><span class="g ">Allegorical social parable with a single character</span><p>A parable about choices: in life there are moments when we must decide, and critical thinking is essential to discern which choice is the right one.</p></a><a class="book" href="libro-7-dias-en-el-planeta-deseo.html"><img class="coverimg" src="../img/libros/7-dias-en-el-planeta-deseo.jpg" alt="Cover of 7 días en el planeta Deseo" width="680" height="1020" loading="lazy"><span class="st pub">Published</span><h3>7 días en el planeta Deseo</h3><span class="g ">Dark-humor satire, seven short stories</span><p>A week in a country where everyone is whatever they desire to be raises questions it does not answer.</p></a><a class="book" href="libro-el-planeta-deseo.html"><img class="coverimg" src="../img/libros/el-planeta-deseo.jpg" alt="Cover of El planeta Deseo" width="680" height="1020" loading="lazy"><span class="st pub">Published</span><h3>El planeta Deseo</h3><span class="g ">Dystopian allegorical novel</span><p>It answers what the story collection left open and closes with a question for the reader: what do you desire?</p></a><a class="book" href="libro-espejos-vacios-el-origen.html"><img class="coverimg" src="../img/libros/espejos-vacios-el-origen.jpg" alt="Cover of Espejos vacíos — El origen" width="680" height="1020" loading="lazy"><span class="st por">Forthcoming</span><h3>Espejos vacíos — El origen</h3><span class="g ">Christian allegory, dystopia and political thriller</span><p>When the people of the Great House forget the Elder, their mirrors are left empty and others come to fill them. As everything falls apart, Stilgar writes his son letters about what man was created for.</p></a><a class="book" href="libro-miradas.html"><img class="coverimg" src="../img/libros/miradas.jpg" alt="Cover of Miradas — La otra realidad" width="680" height="1020" loading="lazy"><span class="st rojo">In production</span><h3>Miradas — La otra realidad</h3><span class="g rojo">Novel · in production</span><p>In a city where everyone wears glasses, an incident at a bank sets off a crisis and everyone looks for someone to blame. A novel about the way we look at reality.</p></a></div>
 <p class="note"><b style="color:#C00000">In preparation: a children's story.</b></p>
