@@ -57,6 +57,4 @@
   });
   a.addEventListener("error", function () { if (b.parentNode) b.parentNode.removeChild(b); });
   a.addEventListener("timeupdate", function () { set(sessionStorage, TKEY, String(a.currentTime)); });
-  // Si otro reproductor de la página empieza a sonar, la música de fondo se detiene.
-  document.addEventListener("play", function (e) { if (e.target !== a && e.target && e.target.tagName === "AUDIO") { a.pause(); } }, true);
 })();
