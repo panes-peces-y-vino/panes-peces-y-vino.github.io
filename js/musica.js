@@ -57,4 +57,16 @@
   });
   a.addEventListener("error", function () { if (b.parentNode) b.parentNode.removeChild(b); });
   a.addEventListener("timeupdate", function () { set(sessionStorage, TKEY, String(a.currentTime)); });
+  // Mientras suena un tema de la página, la música de fondo se detiene; al terminar, vuelve si estaba encendida.
+  var resume = false;
+  document.addEventListener("play", function (e) {
+    if (e.target === a || !e.target || e.target.tagName !== "AUDIO") return;
+    if (!a.paused) { resume = true; a.pause(); }
+  }, true);
+  function track(e) {
+    if (e.target === a || !e.target || e.target.tagName !== "AUDIO") return;
+    if (resume && !off) { resume = false; play(); }
+  }
+  document.addEventListener("pause", track, true);
+  document.addEventListener("ended", track, true);
 })();
